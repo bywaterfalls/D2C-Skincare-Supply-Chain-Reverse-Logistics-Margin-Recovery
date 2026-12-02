@@ -1,0 +1,29 @@
+services:
+  jupyter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: d2c-skincare-analytics:latest
+    container_name: d2c-skincare-jupyter
+    ports:
+      - "127.0.0.1:8888:8888"
+    volumes:
+      - .:/workspace
+    working_dir: /workspace
+    restart: unless-stopped
+
+  audit-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: d2c-skincare-analytics:latest
+    container_name: d2c-skincare-audit-runner
+    volumes:
+      - .:/workspace
+    working_dir: /workspace
+    profiles:
+      - batch
+    command: >
+      bash -c "jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=300 notebooks/D2C_Skincare_Data_Audit_and_Solutions.ipynb &&
+               jupyter nbconvert --to html notebooks/D2C_Skincare_Data_Audit_and_Solutions.ipynb --output-dir reports/"
+
