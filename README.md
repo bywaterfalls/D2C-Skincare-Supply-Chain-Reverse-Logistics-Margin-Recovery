@@ -18,10 +18,6 @@ Project 5/
 ├── reports/
 │   ├── D2C_Skincare_Data_Audit_and_Solutions.html    # Exported HTML audit report
 │   └── figures/                      # Diagnostic & recovery bridge charts (PNG)
-├── scripts/
-│   ├── generate_notebook.py          # Programmatic notebook builder
-│   ├── build_pbip.py                 # Generates Power BI Project (.pbip + TMDL + PBIR)
-│   └── validate_pbip.py              # Validates PBIP/PBIR schemas, TMDL types & visual bindings
 └── powerbi/
     ├── D2C_Skincare_Performance.pbip
     ├── D2C_Skincare_Performance.SemanticModel/       # TMDL model (11 tables, 9 relationships, 49 DAX measures)
@@ -36,7 +32,7 @@ Project 5/
 ```bash
 docker compose up -d --build jupyter
 ```
-Open JupyterLab at **http://127.0.0.1:8888/lab/tree/notebooks/D2C_Skincare_Data_Audit_and_Solutions.ipynb**
+Open Notebook at **https://www.kaggle.com/code/madhavz1/d2c-last-mile-sla-rto-margin-recovery**
 
 ### Re-run Full Audit Notebook & HTML Export via Docker
 ```bash
