@@ -1,0 +1,154 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "83d2b024ea955fb38fab",
+  "position": {
+    "x": 16,
+    "y": 474,
+    "z": 512,
+    "width": 616,
+    "height": 230,
+    "tabOrder": 12
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_geography"
+                    }
+                  },
+                  "Property": "city"
+                }
+              },
+              "queryRef": "dim_geography.city",
+              "nativeQueryRef": "city"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_geography"
+                    }
+                  },
+                  "Property": "avg_delivery_days"
+                }
+              },
+              "queryRef": "dim_geography.avg_delivery_days",
+              "nativeQueryRef": "avg_delivery_days"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_geography"
+                    }
+                  },
+                  "Property": "sla_breach_gt5_pct"
+                }
+              },
+              "queryRef": "dim_geography.sla_breach_gt5_pct",
+              "nativeQueryRef": "sla_breach_gt5_pct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_geography"
+                    }
+                  },
+                  "Property": "rto_and_stuck_exposure_pct"
+                }
+              },
+              "queryRef": "dim_geography.rto_and_stuck_exposure_pct",
+              "nativeQueryRef": "rto_and_stuck_exposure_pct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_geography"
+                    }
+                  },
+                  "Property": "recommended_fulfillment_hub"
+                }
+              },
+              "queryRef": "dim_geography.recommended_fulfillment_hub",
+              "nativeQueryRef": "recommended_fulfillment_hub"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_geography"
+                    }
+                  },
+                  "Property": "logistics_action_tier"
+                }
+              },
+              "queryRef": "dim_geography.logistics_action_tier",
+              "nativeQueryRef": "logistics_action_tier"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'City Last-Mile & Regional Hub Rerouting Plan'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1B365D'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

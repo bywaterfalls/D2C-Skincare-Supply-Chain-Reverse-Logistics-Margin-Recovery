@@ -1,0 +1,104 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "d47b0127ed755706b570",
+  "position": {
+    "x": 16,
+    "y": 232,
+    "z": 411,
+    "width": 620,
+    "height": 472,
+    "tabOrder": 11
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "summary_margin_bridge_and_solutions"
+                    }
+                  },
+                  "Property": "Line_Item"
+                }
+              },
+              "queryRef": "summary_margin_bridge_and_solutions.Line_Item",
+              "nativeQueryRef": "Line_Item",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "summary_margin_bridge_and_solutions"
+                    }
+                  },
+                  "Property": "Bridge Amount INR"
+                }
+              },
+              "queryRef": "summary_margin_bridge_and_solutions.Bridge Amount INR",
+              "nativeQueryRef": "Bridge Amount INR",
+              "displayName": "Amount (₹)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Margin Erosion & Recovery Bridge (₹ Baseline -> Erosion -> Target)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1B365D'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

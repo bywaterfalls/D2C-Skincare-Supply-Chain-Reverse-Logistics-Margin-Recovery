@@ -1,0 +1,154 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "fc51a42a6dfe5a67a982",
+  "position": {
+    "x": 588,
+    "y": 472,
+    "z": 512,
+    "width": 676,
+    "height": 232,
+    "tabOrder": 12
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "summary_bundle_recommendations"
+                    }
+                  },
+                  "Property": "Bundle_Name"
+                }
+              },
+              "queryRef": "summary_bundle_recommendations.Bundle_Name",
+              "nativeQueryRef": "Bundle_Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "summary_bundle_recommendations"
+                    }
+                  },
+                  "Property": "Hero_SKU"
+                }
+              },
+              "queryRef": "summary_bundle_recommendations.Hero_SKU",
+              "nativeQueryRef": "Hero_SKU"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "summary_bundle_recommendations"
+                    }
+                  },
+                  "Property": "Dead_Stock_SKU"
+                }
+              },
+              "queryRef": "summary_bundle_recommendations.Dead_Stock_SKU",
+              "nativeQueryRef": "Dead_Stock_SKU"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "summary_bundle_recommendations"
+                    }
+                  },
+                  "Property": "Dead_SKU_DOS"
+                }
+              },
+              "queryRef": "summary_bundle_recommendations.Dead_SKU_DOS",
+              "nativeQueryRef": "Dead_SKU_DOS"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "summary_bundle_recommendations"
+                    }
+                  },
+                  "Property": "Bundle_Price_INR"
+                }
+              },
+              "queryRef": "summary_bundle_recommendations.Bundle_Price_INR",
+              "nativeQueryRef": "Bundle_Price_INR"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "summary_bundle_recommendations"
+                    }
+                  },
+                  "Property": "Post_Ship_Margin_Pct"
+                }
+              },
+              "queryRef": "summary_bundle_recommendations.Post_Ship_Margin_Pct",
+              "nativeQueryRef": "Post_Ship_Margin_Pct"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dead-Stock Regimen Bundles (>= ₹799 Free-Ship Threshold)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1B365D'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

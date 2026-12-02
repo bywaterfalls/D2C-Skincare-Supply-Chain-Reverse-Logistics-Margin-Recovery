@@ -1,0 +1,126 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "492852b714de591d88aa",
+  "position": {
+    "x": 644,
+    "y": 474,
+    "z": 513,
+    "width": 620,
+    "height": 230,
+    "tabOrder": 13
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "summary_data_audit_issues"
+                    }
+                  },
+                  "Property": "Audit_Check"
+                }
+              },
+              "queryRef": "summary_data_audit_issues.Audit_Check",
+              "nativeQueryRef": "Audit_Check"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "summary_data_audit_issues"
+                    }
+                  },
+                  "Property": "Affected_Count"
+                }
+              },
+              "queryRef": "summary_data_audit_issues.Affected_Count",
+              "nativeQueryRef": "Affected_Count"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "summary_data_audit_issues"
+                    }
+                  },
+                  "Property": "Severity"
+                }
+              },
+              "queryRef": "summary_data_audit_issues.Severity",
+              "nativeQueryRef": "Severity"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "summary_data_audit_issues"
+                    }
+                  },
+                  "Property": "Finding_and_Remediation"
+                }
+              },
+              "queryRef": "summary_data_audit_issues.Finding_and_Remediation",
+              "nativeQueryRef": "Finding_and_Remediation"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Jupyter Data Audit Log (Integrity, Duplicates & Temporal Defects)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1B365D'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
