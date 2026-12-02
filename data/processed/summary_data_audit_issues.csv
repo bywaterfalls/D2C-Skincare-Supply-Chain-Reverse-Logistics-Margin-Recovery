@@ -1,0 +1,10 @@
+Audit_Check,Affected_Count,Denominator,Severity,Finding_and_Remediation,Affected_Pct
+FK Integrity: Orphan Foreign Keys,0,1250,Pass,"Zero orphan customer_id, order_id, or product_id across all tables.",0.0
+Arithmetic: Line & Order Financial Reconciliation,0,1250,Pass (Semantic Note),100% exact match. Note: Orders.gross_amount is ALREADY net of item discounts; Cancelled final_amount = 0.,0.0
+Shipping Rule Consistency (Free >= ₹699),0,1164,Pass (Rule Discovered),100% deterministic rule: non-cancelled orders < ₹699 pay ₹40/49/59; >= ₹699 get ₹0 free shipping.,0.0
+"Duplicate (order_id, product_id) Line Items",31,2042,High (Join Trap),"31 duplicate SKU lines within orders inflate naive Returns join from 79 -> 81 rows (R00027, R00070). Aggregate to (order_id, product_id) grain.",1.52
+Temporal: Orders Before Customer Signup Date,140,1250,Medium,140 orders (11.2%) placed 6-284 days before signup_date. Reconcile via effective_first_seen_date.,11.2
+Temporal: Returns Logged Before Delivery Date,4,79,Medium,"4 returns (R00006, R00016, R00047, R00070) logged 1-3 days prior to delivered_date (early RMA / courier lag).",5.06
+Temporal: Reviews Posted Before Delivery Date,24,494,Low-Medium,24 reviews (4.9%) timestamped before delivered_date; flag for verified-delivery filtering.,4.86
+Operational Anomaly: Zombie 'In Transit' (>30d),65,1250,Critical,All 65 'In Transit' orders are 33-747 days old (mean 378.3d). Reclassify as Ghost / Unclosed RTO.,5.2
+Operational Backlog: Stale 'Under Review' Returns,24,79,High,"25 returns stuck 'Under Review' (11-725 days, mean 381.9d; 24 >30 days).",30.38

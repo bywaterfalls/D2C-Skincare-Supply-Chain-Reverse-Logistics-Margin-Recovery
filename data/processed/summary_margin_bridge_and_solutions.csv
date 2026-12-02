@@ -1,0 +1,16 @@
+Line_Item,Amount_INR,Category,Pct_of_Net_Merch_Rev
+1. Dispatched MRP Potential Revenue,1211553.0,Baseline,110.64
+2. Discount Leakage (-9.66% avg),-116475.35,Erosion Driver,-10.64
+3. Net Merchandise Revenue (Orders.gross_amount),1095077.65,Subtotal,100.0
+4. Merchandise COGS,-525760.0,Cost,-48.01
+5. Observed Gross Margin (Merchandise Only),569317.6499999999,Subtotal,51.99
+6. Net Absorbed Forward Shipping (Cost - Fee Collected),-53533.0,Last-Mile Pressure,-4.89
+"7. Warehouse Pick, Pack & Payment/COD Fees",-37731.6755,Fulfillment Cost,-3.45
+8. Confirmed Reverse Logistics & Replacement Loss (79 returns),-62277.425,Reverse Logistics,-5.69
+9. Ghost 'In Transit' Unrecovered Loss (65 stuck orders),-52516.299999999996,RTO / Tracking Gap,-4.8
+10. TRUE ECONOMIC CONTRIBUTION MARGIN (Baseline),363259.2494999999,Baseline Bottom Line,33.17
+11. (+) Lever 1: Cap 20-25% Naked Discounts at 15%,10690.832499999999,Solution Lever,0.98
+12. (+) Lever 2: Raise Free-Ship ₹699->₹799 + Zone Fee,10338.0,Solution Lever,0.94
+13. (+) Lever 3: Express Reroute & Preventable Return Cuts,34832.26625,Solution Lever,3.18
+"14. (+) Lever 4: 3PL Alerts, Ghost-RTO Closure & COD Prepaid Nudge",40832.725,Solution Lever,3.73
+15. PROJECTED POST-SOLUTION CONTRIBUTION MARGIN,459953.0732499999,Target Bottom Line,42.0
