@@ -1,0 +1,416 @@
+table dim_products
+	lineageTag: b588358f-4764-58ab-8bc4-e2eb900f1ba0
+
+	measure 'Active SKUs' = COUNTROWS(dim_products)
+		formatString: #,0
+		lineageTag: f3ab9875-3c3e-5989-b548-c229a012d455
+
+	measure 'Stock Capital at Cost' = SUM(dim_products[stock_value_at_cost])
+		formatString: ₹#,0
+		lineageTag: 9b56e2c7-4634-5999-8366-ddfca9303814
+
+	measure 'Excess Stock Capital' = SUM(dim_products[excess_stock_capital_inr])
+		formatString: ₹#,0
+		lineageTag: f2e86fe3-ea02-5a24-9a3d-eb3c4901001d
+
+	measure 'Expiry Risk Capital 24M' = SUM(dim_products[expiry_risk_capital_inr])
+		formatString: ₹#,0
+		lineageTag: 9dc06f6c-8b83-59f7-9ff9-c907314fa15d
+
+	measure 'Avg Days of Supply' = AVERAGE(dim_products[days_of_supply])
+		formatString: #,0
+		lineageTag: bd2099b4-fe34-5391-bbfc-b89b1113893f
+
+	measure 'SKU Net Revenue' = SUM(dim_products[net_rev])
+		formatString: ₹#,0
+		lineageTag: 0b339360-1a5c-5808-84bd-2f6bdff1941a
+
+	measure 'SKU Net Contribution' = SUM(dim_products[sku_net_contribution])
+		formatString: ₹#,0
+		lineageTag: ed42eaa6-a2ff-5b28-9d8b-c07b1b01778d
+
+	measure 'SKU Net Margin Pct' = DIVIDE([SKU Net Contribution], [SKU Net Revenue], 0)
+		formatString: 0.0%
+		lineageTag: a7ad1daa-92f5-57b3-8fa0-24b672323bfe
+
+	measure 'SKU Return Rate Pct' = DIVIDE(SUM(dim_products[return_events]), SUM(dim_products[orders]), 0)
+		formatString: 0.0%
+		lineageTag: 0763d1cc-7b61-59ea-84c8-e5025ca52865
+
+	measure 'SKU Total Units Sold' = SUM(dim_products[units_sold])
+		formatString: #,0
+		lineageTag: 7f797f6c-7ac6-5112-9fd1-d5224ced9c6f
+
+	measure 'SKU Total Stock Qty' = SUM(dim_products[stock_qty])
+		formatString: #,0
+		lineageTag: f8ec5523-37d2-5853-9ff1-fc4874535a99
+
+	column product_id
+		dataType: string
+		lineageTag: 0090d722-171d-5c21-9a0a-59558f45993c
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column product_name
+		dataType: string
+		lineageTag: b093b82c-ba21-513e-918f-26e1d9129eb4
+		summarizeBy: none
+		sourceColumn: product_name
+
+	column category
+		dataType: string
+		lineageTag: b38670b5-5d75-5d10-82ac-1af3925092e5
+		summarizeBy: none
+		sourceColumn: category
+
+	column concern
+		dataType: string
+		lineageTag: f9a04a1b-63ae-5087-8797-7f735c431c5f
+		summarizeBy: none
+		sourceColumn: concern
+
+	column skin_type
+		dataType: string
+		lineageTag: 9afdbca8-263b-5485-893a-712f2a33cdd3
+		summarizeBy: none
+		sourceColumn: skin_type
+
+	column key_ingredient
+		dataType: string
+		lineageTag: 00a37b74-c756-541e-92d3-03975209fefb
+		summarizeBy: none
+		sourceColumn: key_ingredient
+
+	column size
+		dataType: string
+		lineageTag: ae5107ac-d5d3-5252-a13a-c69ca8f2adae
+		summarizeBy: none
+		sourceColumn: size
+
+	column mrp
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f54410b6-5b4a-5412-8cf4-950b2c4902ec
+		summarizeBy: sum
+		sourceColumn: mrp
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_price
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 576d36f5-d00f-5231-97bc-f35cd9993951
+		summarizeBy: sum
+		sourceColumn: cost_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_qty
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c66bd41-98f6-55a2-aa90-1933f712a1ef
+		summarizeBy: sum
+		sourceColumn: stock_qty
+
+	column launch_date
+		dataType: string
+		lineageTag: 7bb9a351-e79d-5a40-9bd4-2d35940d11fe
+		summarizeBy: none
+		sourceColumn: launch_date
+
+	column launch_date_dt
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 3547652c-4748-5ac8-aad5-21e3528a7d2b
+		summarizeBy: none
+		sourceColumn: launch_date_dt
+
+		variation Variation
+			isDefault
+			relationship: b83eac51-5bee-4cb5-bfd4-f08f706eaf15
+			defaultHierarchy: LocalDateTable_23ab93a6-3631-43f4-95a8-2e48fe270454.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 69e778c5-fcbc-58bf-93e9-4a192a78ce3c
+		summarizeBy: sum
+		sourceColumn: orders
+
+	column units_sold
+		dataType: int64
+		formatString: 0
+		lineageTag: 30b2fcda-b3e9-527a-bf6f-ed2db531c2fd
+		summarizeBy: sum
+		sourceColumn: units_sold
+
+	column mrp_rev
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 053e8700-67a3-5c45-9c72-04678215aec1
+		summarizeBy: sum
+		sourceColumn: mrp_rev
+
+	column discount_given
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7a572e3e-2d3f-5c88-8989-bbd7fd971aff
+		summarizeBy: sum
+		sourceColumn: discount_given
+
+	column net_rev
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9e1ae3e7-7d78-5ab4-a030-44f98b6761b8
+		summarizeBy: sum
+		sourceColumn: net_rev
+
+	column cogs
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3b011e80-a64c-54d6-a3a1-9372edf5bf85
+		summarizeBy: sum
+		sourceColumn: cogs
+
+	column observed_gm
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4a08fcde-60ac-5a42-a113-47b8f1d93c3d
+		summarizeBy: sum
+		sourceColumn: observed_gm
+
+	column avg_disc_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: dd6aad07-872d-50b8-a85d-fa1f1f120d26
+		summarizeBy: sum
+		sourceColumn: avg_disc_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column alloc_ship_subsidy
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 635090ee-c098-5ef3-bcb3-0299c129ab6e
+		summarizeBy: sum
+		sourceColumn: alloc_ship_subsidy
+
+	column alloc_pay_pick
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1e5b9d8d-6787-580c-8d4e-277b82845a4a
+		summarizeBy: sum
+		sourceColumn: alloc_pay_pick
+
+	column alloc_ghost_loss
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8d5b7099-73bc-5b2d-ac36-95a6b9f3a93b
+		summarizeBy: sum
+		sourceColumn: alloc_ghost_loss
+
+	column last_order_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a2a8bf30-45e9-5241-beff-7ffc22c0a2ff
+		summarizeBy: none
+		sourceColumn: last_order_date
+
+		variation Variation
+			isDefault
+			relationship: 8fe1535b-a4c1-439e-a4be-095507a68262
+			defaultHierarchy: LocalDateTable_ec417304-faa7-4689-905f-e4bd75a151f6.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column return_events
+		dataType: int64
+		formatString: 0
+		lineageTag: 3aa0aea0-49b9-5588-91c0-90df332bfc08
+		summarizeBy: sum
+		sourceColumn: return_events
+
+	column returned_units
+		dataType: int64
+		formatString: 0
+		lineageTag: 1771bb88-3789-5968-8e03-13f83fdfce49
+		summarizeBy: sum
+		sourceColumn: returned_units
+
+	column rto_loss_inr
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 41b4831c-f375-514f-81f5-0d49cb5d9f31
+		summarizeBy: sum
+		sourceColumn: rto_loss_inr
+
+	column skin_irritation_returns
+		dataType: int64
+		formatString: 0
+		lineageTag: 37162c54-96b6-5e9b-83de-193d00a7f4a8
+		summarizeBy: sum
+		sourceColumn: skin_irritation_returns
+
+	column review_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 07735682-1900-5d7b-ac95-2909ad227236
+		summarizeBy: sum
+		sourceColumn: review_count
+
+	column avg_rating
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 740f475b-f292-5108-8b63-e416f61efc9b
+		summarizeBy: sum
+		sourceColumn: avg_rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column observed_gm_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 50b6b335-530a-5c2e-9995-c2344a6d2257
+		summarizeBy: sum
+		sourceColumn: observed_gm_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku_net_contribution
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f1e64e49-b22a-520a-baed-50f22c77c385
+		summarizeBy: sum
+		sourceColumn: sku_net_contribution
+
+	column sku_net_margin_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 729d50fd-4e29-53fb-b141-8ebf3d7bc139
+		summarizeBy: sum
+		sourceColumn: sku_net_margin_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column return_rate_orders_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 47ae66d1-e0de-503e-bc08-52c3b0937a64
+		summarizeBy: sum
+		sourceColumn: return_rate_orders_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column daily_velocity
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5bf228eb-5978-51ee-8845-55ee5563b3ce
+		summarizeBy: sum
+		sourceColumn: daily_velocity
+
+		annotation SummarizationSetBy = Automatic
+
+	column annual_velocity
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 73d531ed-a1e2-5a5c-aba0-dda54088e5fe
+		summarizeBy: sum
+		sourceColumn: annual_velocity
+
+	column days_of_supply
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a755f820-a2d4-5977-9956-450e2fb2338c
+		summarizeBy: sum
+		sourceColumn: days_of_supply
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_value_at_cost
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6bf4f3c0-622c-59e0-b101-77946eec6dc2
+		summarizeBy: sum
+		sourceColumn: stock_value_at_cost
+
+	column stock_value_at_mrp
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 217c3e7d-7bc5-577c-9155-fada52b3a4d2
+		summarizeBy: sum
+		sourceColumn: stock_value_at_mrp
+
+	column target_optimal_stock_180d
+		dataType: int64
+		formatString: 0
+		lineageTag: a6a42dca-8080-5d58-a527-23592e6db52a
+		summarizeBy: sum
+		sourceColumn: target_optimal_stock_180d
+
+	column excess_stock_units
+		dataType: int64
+		formatString: 0
+		lineageTag: 050cd8d4-8cfd-5ac2-ab01-f8cad6492eca
+		summarizeBy: sum
+		sourceColumn: excess_stock_units
+
+	column excess_stock_capital_inr
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ba6dd5e2-ad5b-5e48-8fc5-d946942ab157
+		summarizeBy: sum
+		sourceColumn: excess_stock_capital_inr
+
+	column expiry_exposed_units
+		dataType: int64
+		formatString: 0
+		lineageTag: 0209e36b-6dd0-521c-9b2c-eedb4e39563d
+		summarizeBy: sum
+		sourceColumn: expiry_exposed_units
+
+	column expiry_risk_capital_inr
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 391bd44e-457e-5ca7-b3fb-80fece855329
+		summarizeBy: sum
+		sourceColumn: expiry_risk_capital_inr
+
+	column cum_rev_share
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0b948fa7-de56-5fd7-9632-243a3390b4ee
+		summarizeBy: sum
+		sourceColumn: cum_rev_share
+
+		annotation SummarizationSetBy = Automatic
+
+	column abc_class
+		dataType: string
+		lineageTag: 4e1334d4-f8de-57dc-8506-2878a3f87717
+		summarizeBy: none
+		sourceColumn: abc_class
+
+	column inventory_health_tier
+		dataType: string
+		lineageTag: ae269d87-8d29-5807-9ad9-b5e19655fed6
+		summarizeBy: none
+		sourceColumn: inventory_health_tier
+
+	column reorder_action
+		dataType: string
+		lineageTag: 9a400e5d-4b6d-5b54-90d7-4b4fd44f1e4b
+		summarizeBy: none
+		sourceColumn: reorder_action
+
+	partition dim_products = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\Users\madha\OneDrive\Desktop\Project 5\data\processed\dim_products.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"product_id", type text}, {"product_name", type text}, {"category", type text}, {"concern", type text}, {"skin_type", type text}, {"key_ingredient", type text}, {"size", type text}, {"mrp", type number}, {"cost_price", type number}, {"stock_qty", Int64.Type}, {"launch_date", type text}, {"launch_date_dt", type date}, {"orders", Int64.Type}, {"units_sold", Int64.Type}, {"mrp_rev", type number}, {"discount_given", type number}, {"net_rev", type number}, {"cogs", type number}, {"observed_gm", type number}, {"avg_disc_pct", type number}, {"alloc_ship_subsidy", type number}, {"alloc_pay_pick", type number}, {"alloc_ghost_loss", type number}, {"last_order_date", type date}, {"return_events", Int64.Type}, {"returned_units", Int64.Type}, {"rto_loss_inr", type number}, {"skin_irritation_returns", Int64.Type}, {"review_count", Int64.Type}, {"avg_rating", type number}, {"observed_gm_pct", type number}, {"sku_net_contribution", type number}, {"sku_net_margin_pct", type number}, {"return_rate_orders_pct", type number}, {"daily_velocity", type number}, {"annual_velocity", type number}, {"days_of_supply", type number}, {"stock_value_at_cost", type number}, {"stock_value_at_mrp", type number}, {"target_optimal_stock_180d", Int64.Type}, {"excess_stock_units", Int64.Type}, {"excess_stock_capital_inr", type number}, {"expiry_exposed_units", Int64.Type}, {"expiry_risk_capital_inr", type number}, {"cum_rev_share", type number}, {"abc_class", type text}, {"inventory_health_tier", type text}, {"reorder_action", type text}}, "en-US")
+				in
+					#"Changed Type"
+

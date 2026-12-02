@@ -1,0 +1,169 @@
+table dim_geography
+	lineageTag: cf659548-5f34-5d09-83d1-4d15111a5641
+
+	column state
+		dataType: string
+		lineageTag: 3173222d-4af4-5f08-825d-9fe5ab3db4ce
+		summarizeBy: none
+		sourceColumn: state
+
+	column city
+		dataType: string
+		lineageTag: 694ec15c-c6a5-5488-9a69-922ad8f79275
+		summarizeBy: none
+		sourceColumn: city
+
+	column total_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 504fc518-413f-58dc-8a7c-d7faa45ae744
+		summarizeBy: sum
+		sourceColumn: total_orders
+
+	column dispatched_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: b75f0f44-c4e5-5875-b8f8-09db819530ff
+		summarizeBy: sum
+		sourceColumn: dispatched_orders
+
+	column delivered_cnt
+		dataType: int64
+		formatString: 0
+		lineageTag: 82d92ece-59be-5d97-9978-ee3560528bd2
+		summarizeBy: sum
+		sourceColumn: delivered_cnt
+
+	column cancelled_cnt
+		dataType: int64
+		formatString: 0
+		lineageTag: 76590a5e-4852-593e-97a6-364338fff945
+		summarizeBy: sum
+		sourceColumn: cancelled_cnt
+
+	column returned_cnt
+		dataType: int64
+		formatString: 0
+		lineageTag: 290d1c81-3708-54cf-8b43-f481b0099351
+		summarizeBy: sum
+		sourceColumn: returned_cnt
+
+	column stuck_in_transit_cnt
+		dataType: int64
+		formatString: 0
+		lineageTag: cd08bf1d-0d47-578c-89ef-bc3e0cfbf37b
+		summarizeBy: sum
+		sourceColumn: stuck_in_transit_cnt
+
+	column avg_delivery_days
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 15dda516-4264-560c-813b-49ac0331af73
+		summarizeBy: average
+		sourceColumn: avg_delivery_days
+
+	column sla_breach_gt5_cnt
+		dataType: int64
+		formatString: 0
+		lineageTag: bb8571fa-a2d4-5975-adec-8ef2b2023fd4
+		summarizeBy: sum
+		sourceColumn: sla_breach_gt5_cnt
+
+	column sla_breach_gt4_cnt
+		dataType: int64
+		formatString: 0
+		lineageTag: a452e930-06b7-5f69-a072-f865cd6c4fdc
+		summarizeBy: sum
+		sourceColumn: sla_breach_gt4_cnt
+
+	column avg_gross_amount
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f402077c-1fda-50bf-9c60-8a7890b3d21b
+		summarizeBy: average
+		sourceColumn: avg_gross_amount
+
+	column avg_shipping_charged
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 58a87087-bddc-5772-a969-d14d859f3f10
+		summarizeBy: average
+		sourceColumn: avg_shipping_charged
+
+	column total_shipping_subsidy
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5d6f3add-221d-5ef4-9ba3-095b42d63431
+		summarizeBy: sum
+		sourceColumn: total_shipping_subsidy
+
+	column sla_breach_gt5_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 10e67845-ee75-5053-aef9-5c25f2df25ad
+		summarizeBy: average
+		sourceColumn: sla_breach_gt5_pct
+
+	column sla_breach_gt4_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b25127ed-6539-50f0-ab44-07d8fd1904bf
+		summarizeBy: average
+		sourceColumn: sla_breach_gt4_pct
+
+	column return_rate_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9eb34945-d47b-577a-b331-6fcadb8cfc79
+		summarizeBy: average
+		sourceColumn: return_rate_pct
+
+	column stuck_in_transit_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8b7ccd6f-55f0-5e29-a5ac-9d8f041316e2
+		summarizeBy: average
+		sourceColumn: stuck_in_transit_pct
+
+	column rto_and_stuck_exposure_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 434b34e3-2070-5839-b818-8eba53450910
+		summarizeBy: average
+		sourceColumn: rto_and_stuck_exposure_pct
+
+	column cancel_rate_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6b5e4c38-faec-5f5a-b33a-7c7e1015728a
+		summarizeBy: average
+		sourceColumn: cancel_rate_pct
+
+	column recommended_fulfillment_hub
+		dataType: string
+		lineageTag: ce78389a-aa3e-5384-9f75-af17277741c3
+		summarizeBy: none
+		sourceColumn: recommended_fulfillment_hub
+
+	column logistics_action_tier
+		dataType: string
+		lineageTag: 673878a8-28c0-55e7-bed7-f8f2e1ee2a61
+		summarizeBy: none
+		sourceColumn: logistics_action_tier
+
+	column city_state_key
+		dataType: string
+		lineageTag: a9267225-e7ec-5680-9407-dc436dcfa74b
+		summarizeBy: none
+		sourceColumn: city_state_key
+
+	partition dim_geography = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\Users\madha\OneDrive\Desktop\Project 5\data\processed\dim_geography.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"state", type text}, {"city", type text}, {"total_orders", Int64.Type}, {"dispatched_orders", Int64.Type}, {"delivered_cnt", Int64.Type}, {"cancelled_cnt", Int64.Type}, {"returned_cnt", Int64.Type}, {"stuck_in_transit_cnt", Int64.Type}, {"avg_delivery_days", type number}, {"sla_breach_gt5_cnt", Int64.Type}, {"sla_breach_gt4_cnt", Int64.Type}, {"avg_gross_amount", type number}, {"avg_shipping_charged", type number}, {"total_shipping_subsidy", type number}, {"sla_breach_gt5_pct", type number}, {"sla_breach_gt4_pct", type number}, {"return_rate_pct", type number}, {"stuck_in_transit_pct", type number}, {"rto_and_stuck_exposure_pct", type number}, {"cancel_rate_pct", type number}, {"recommended_fulfillment_hub", type text}, {"logistics_action_tier", type text}, {"city_state_key", type text}}, "en-US")
+				in
+					#"Changed Type"
+

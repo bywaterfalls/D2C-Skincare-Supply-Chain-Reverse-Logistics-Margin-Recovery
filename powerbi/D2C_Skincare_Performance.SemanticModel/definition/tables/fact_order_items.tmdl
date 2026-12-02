@@ -1,0 +1,199 @@
+table fact_order_items
+	lineageTag: ce2cbbd4-ed47-5363-b9c5-bae8751d83b4
+
+	measure 'Line Items Count' = COUNTROWS(fact_order_items)
+		formatString: #,0
+		lineageTag: ffea230e-d819-50cc-8097-5e8f2b8c5cea
+
+	measure 'Units Ordered' = SUM(fact_order_items[quantity])
+		formatString: #,0
+		lineageTag: 0d446bd0-6485-5caf-88a8-096fa2c68cb8
+
+	column order_item_id
+		dataType: string
+		lineageTag: 3df7243b-49ef-5286-a76b-c2b0d5f7984d
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+	column order_id
+		dataType: string
+		lineageTag: c8f60b30-ded8-5bbf-9ef5-40aa3e50f45b
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column product_id
+		dataType: string
+		lineageTag: d8c606a8-b3b7-5281-a5b9-22d3f21d1d66
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c75e6c5-25bf-5fbf-b3ba-78229870ca35
+		summarizeBy: sum
+		sourceColumn: quantity
+
+	column unit_price
+		dataType: double
+		formatString: #,0.00
+		lineageTag: eed7eec5-4b7f-568b-843e-e1eb1b4b0b9f
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 08c85496-2040-52cf-97a6-08a01aa87889
+		summarizeBy: sum
+		sourceColumn: discount_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_total
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d8c1fa86-df14-5ad7-9b9f-36cb15b3579d
+		summarizeBy: sum
+		sourceColumn: item_total
+
+	column product_name
+		dataType: string
+		lineageTag: fc5766b7-9dd5-56ff-a25d-8195bf2c59bd
+		summarizeBy: none
+		sourceColumn: product_name
+
+	column category
+		dataType: string
+		lineageTag: 9f0c99ef-80b6-5128-9173-261e7aa75cce
+		summarizeBy: none
+		sourceColumn: category
+
+	column mrp
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f3ebf2eb-588e-5c15-84b9-7c3a0767b235
+		summarizeBy: sum
+		sourceColumn: mrp
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_price
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4289bca8-1588-5245-b22d-f6ed1fcbaad4
+		summarizeBy: sum
+		sourceColumn: cost_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_qty
+		dataType: int64
+		formatString: 0
+		lineageTag: 290780d6-1f2c-5fd2-b768-e01eb8e8a15e
+		summarizeBy: sum
+		sourceColumn: stock_qty
+
+	column mrp_rev
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5fce3cfc-3d58-5d5a-a30a-3dc8763a928c
+		summarizeBy: sum
+		sourceColumn: mrp_rev
+
+	column disc_val
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f59335a3-af63-58c3-bcea-2994120b3a23
+		summarizeBy: sum
+		sourceColumn: disc_val
+
+	column item_cogs
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2d104cd9-8fc2-5637-b32b-7a511563f8c1
+		summarizeBy: sum
+		sourceColumn: item_cogs
+
+	column item_gm
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 92ce3ed6-ce4b-5b42-afd7-56f59405c242
+		summarizeBy: sum
+		sourceColumn: item_gm
+
+	column split_line_flag
+		dataType: boolean
+		lineageTag: c5c08c0b-addd-5eaa-802e-1db0a1c77cce
+		summarizeBy: none
+		sourceColumn: split_line_flag
+
+	column order_date_dt
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 28d35e21-9f8e-531c-be15-2f1a2b3b5964
+		summarizeBy: none
+		sourceColumn: order_date_dt
+
+		variation Variation
+			isDefault
+			relationship: 4a961bbb-12d8-4193-a1c0-0a3c96f7ca19
+			defaultHierarchy: LocalDateTable_2df30055-0f65-4e4c-ac8c-f007a5c353cc.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column order_status
+		dataType: string
+		lineageTag: b0db0dc2-63f0-5af1-9f7d-ba1aecd77f2b
+		summarizeBy: none
+		sourceColumn: order_status
+
+	column shipping_fee
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2cacd70d-478d-5fed-ab50-4e51388035a3
+		summarizeBy: sum
+		sourceColumn: shipping_fee
+
+	column gross_amount
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 31ec1958-8180-5cfd-aec0-8fe3cf45c244
+		summarizeBy: sum
+		sourceColumn: gross_amount
+
+	column rev_share
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f0898706-f2c2-5442-b544-2bca910ef48c
+		summarizeBy: sum
+		sourceColumn: rev_share
+
+		annotation SummarizationSetBy = Automatic
+
+	column alloc_ship_subsidy
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 572114cb-eda9-51a4-9743-6b1702781b6d
+		summarizeBy: sum
+		sourceColumn: alloc_ship_subsidy
+
+	column alloc_pay_pick
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 150226aa-b011-5b95-9e13-eea038e8a12a
+		summarizeBy: sum
+		sourceColumn: alloc_pay_pick
+
+	partition fact_order_items = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\Users\madha\OneDrive\Desktop\Project 5\data\processed\fact_order_items.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"order_item_id", type text}, {"order_id", type text}, {"product_id", type text}, {"quantity", Int64.Type}, {"unit_price", type number}, {"discount_pct", type number}, {"item_total", type number}, {"product_name", type text}, {"category", type text}, {"mrp", type number}, {"cost_price", type number}, {"stock_qty", Int64.Type}, {"mrp_rev", type number}, {"disc_val", type number}, {"item_cogs", type number}, {"item_gm", type number}, {"split_line_flag", type logical}, {"order_date_dt", type date}, {"order_status", type text}, {"shipping_fee", type number}, {"gross_amount", type number}, {"rev_share", type number}, {"alloc_ship_subsidy", type number}, {"alloc_pay_pick", type number}}, "en-US")
+				in
+					#"Changed Type"
+

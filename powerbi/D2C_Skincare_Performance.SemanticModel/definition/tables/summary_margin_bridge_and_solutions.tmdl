@@ -1,0 +1,51 @@
+table summary_margin_bridge_and_solutions
+	lineageTag: 88b6441b-e43a-5384-8ae9-80e4756ebde2
+
+	measure 'Bridge Amount INR' = SUM(summary_margin_bridge_and_solutions[Amount_INR])
+		formatString: ₹#,0
+		lineageTag: 7aa78e0c-f325-52c5-8a85-cc8964c1d555
+
+	measure 'Post-Solution Target Margin' = CALCULATE(SUM(summary_margin_bridge_and_solutions[Amount_INR]), summary_margin_bridge_and_solutions[Category] = "Target Bottom Line")
+		formatString: ₹#,0
+		lineageTag: d13ba738-f612-5d4b-9d2e-4713a2bf163d
+
+	measure 'Total Margin Recovery INR' = CALCULATE(SUM(summary_margin_bridge_and_solutions[Amount_INR]), summary_margin_bridge_and_solutions[Category] = "Solution Lever")
+		formatString: ₹#,0
+		lineageTag: dfa7bda9-3d7c-535b-b6e1-0784bbd398f1
+
+	column Line_Item
+		dataType: string
+		lineageTag: f01110ab-6f8c-5560-9392-8f74eca609d0
+		summarizeBy: none
+		sourceColumn: Line_Item
+
+	column Amount_INR
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f1ca53d8-2e86-5f93-8c28-43a139ccd2df
+		summarizeBy: sum
+		sourceColumn: Amount_INR
+
+	column Category
+		dataType: string
+		lineageTag: 155efb5a-23e9-5c26-a161-55b9483225d8
+		summarizeBy: none
+		sourceColumn: Category
+
+	column Pct_of_Net_Merch_Rev
+		dataType: double
+		formatString: #,0.00
+		lineageTag: aa827e35-7487-5594-984e-c6366a3d4633
+		summarizeBy: average
+		sourceColumn: Pct_of_Net_Merch_Rev
+
+	partition summary_margin_bridge_and_solutions = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\Users\madha\OneDrive\Desktop\Project 5\data\processed\summary_margin_bridge_and_solutions.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"Line_Item", type text}, {"Amount_INR", type number}, {"Category", type text}, {"Pct_of_Net_Merch_Rev", type number}}, "en-US")
+				in
+					#"Changed Type"
+

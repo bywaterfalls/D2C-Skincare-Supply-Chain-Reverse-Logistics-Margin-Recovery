@@ -1,0 +1,46 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["dim_customers", "dim_products", "dim_geography", "dim_date", "fact_orders", "fact_order_items", "fact_returns", "fact_reviews", "summary_data_audit_issues", "summary_margin_bridge_and_solutions", "summary_bundle_recommendations"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_customers
+ref table dim_products
+ref table dim_geography
+ref table dim_date
+ref table fact_orders
+ref table fact_order_items
+ref table fact_returns
+ref table fact_reviews
+ref table summary_data_audit_issues
+ref table summary_margin_bridge_and_solutions
+ref table summary_bundle_recommendations
+ref table DateTableTemplate_5eae05d6-28e0-478e-beb2-3aae2ebff03a
+ref table LocalDateTable_21380b02-9679-4fd0-9f03-bfc7793b2b01
+ref table LocalDateTable_be3a60a1-19de-459e-9e8a-e65bce5bcf37
+ref table LocalDateTable_2bf392bb-295a-4b7e-bb59-a3e690e8f117
+ref table LocalDateTable_d04d5c15-d63b-45f5-9ce4-6d0cf15720ad
+ref table LocalDateTable_23ab93a6-3631-43f4-95a8-2e48fe270454
+ref table LocalDateTable_ec417304-faa7-4689-905f-e4bd75a151f6
+ref table LocalDateTable_5fb47b51-c52b-4c73-91f3-a1c79e1a47df
+ref table LocalDateTable_13c683f0-9137-4c13-97d6-7574579d814b
+ref table LocalDateTable_34afc813-b34c-4ca3-b94c-989d9cb8a12a
+ref table LocalDateTable_44862e84-34c7-483d-96e7-e556506d4284
+ref table LocalDateTable_2df30055-0f65-4e4c-ac8c-f007a5c353cc
+ref table LocalDateTable_f07e315d-0474-47e4-b743-ec5f66894521
+ref table LocalDateTable_ca637e7f-93ad-4953-8f43-14ec626a73ce
+ref table LocalDateTable_ee37a535-e904-49db-b65c-356c3c90be1d
+ref table LocalDateTable_b5f52ece-2cd1-464d-a25c-f1d5a2fa4c9f
+ref table LocalDateTable_29adc123-1396-44c2-8daa-640b4c966cc1
+ref table LocalDateTable_81a08bbb-3409-462b-a794-3baaa60f9057
+
+ref cultureInfo en-US
+

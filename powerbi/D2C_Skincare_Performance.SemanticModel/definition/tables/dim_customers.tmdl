@@ -1,0 +1,217 @@
+table dim_customers
+	lineageTag: 49618527-2c2f-5d45-a8c8-3d50970b6541
+
+	column customer_id
+		dataType: string
+		lineageTag: 07a6da92-14fd-5dd9-8b17-eb9eb1fa078f
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column customer_name
+		dataType: string
+		lineageTag: ca8e30f9-7e27-5e72-9558-018198953f38
+		summarizeBy: none
+		sourceColumn: customer_name
+
+	column city
+		dataType: string
+		lineageTag: db1b6c98-bb9c-5170-82ec-8941eaa39d79
+		summarizeBy: none
+		sourceColumn: city
+
+	column state
+		dataType: string
+		lineageTag: 98a36461-6bf2-5d93-9530-23acf0839608
+		summarizeBy: none
+		sourceColumn: state
+
+	column gender
+		dataType: string
+		lineageTag: b5cda8f9-400e-593f-8a66-6a2b257c05dd
+		summarizeBy: none
+		sourceColumn: gender
+
+	column age_group
+		dataType: string
+		lineageTag: b635a17a-165a-588b-9deb-f928b736f885
+		summarizeBy: none
+		sourceColumn: age_group
+
+	column signup_date
+		dataType: string
+		lineageTag: d1502fd7-8913-5d13-95d4-488719116a40
+		summarizeBy: none
+		sourceColumn: signup_date
+
+	column acquisition_channel
+		dataType: string
+		lineageTag: fc0565c0-a108-5276-a9f1-8c905a607ae8
+		summarizeBy: none
+		sourceColumn: acquisition_channel
+
+	column signup_date_dt
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 95d8a185-2c40-55f3-90a9-20c0e4c42c76
+		summarizeBy: none
+		sourceColumn: signup_date_dt
+
+		variation Variation
+			isDefault
+			relationship: b66a696c-962d-4c35-a7ac-38b092e71413
+			defaultHierarchy: LocalDateTable_21380b02-9679-4fd0-9f03-bfc7793b2b01.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column total_orders_incl_cancelled
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c4d2b15-a127-5fa2-af94-6c9d4b0803d2
+		summarizeBy: sum
+		sourceColumn: total_orders_incl_cancelled
+
+	column cancelled_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 5eb1b59c-8a1a-575b-8f7f-eb9b159a38dd
+		summarizeBy: sum
+		sourceColumn: cancelled_orders
+
+	column pre_signup_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c72fd32-bf08-5cee-bcaa-8cc34c521a82
+		summarizeBy: sum
+		sourceColumn: pre_signup_orders
+
+	column orders_dispatched
+		dataType: int64
+		formatString: 0
+		lineageTag: 80eac633-079e-58ae-8217-a26833f86541
+		summarizeBy: sum
+		sourceColumn: orders_dispatched
+
+	column delivered_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: a9eeb0da-84e6-594f-ab04-925daaccebdd
+		summarizeBy: sum
+		sourceColumn: delivered_orders
+
+	column returned_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b839dd2-ba2b-5a97-bda7-a32abeb8faa2
+		summarizeBy: sum
+		sourceColumn: returned_orders
+
+	column ghost_rto_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: b7f8e0c5-433a-5aad-b699-6ee63cf1aaf3
+		summarizeBy: sum
+		sourceColumn: ghost_rto_orders
+
+	column total_net_spend
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b71559fb-7058-5fac-ac6f-ac0093cfc920
+		summarizeBy: sum
+		sourceColumn: total_net_spend
+
+	column total_contribution_margin
+		dataType: double
+		formatString: #,0.00
+		lineageTag: eec9f6bf-1660-5f68-a8ed-2ef9f97bff88
+		summarizeBy: sum
+		sourceColumn: total_contribution_margin
+
+	column last_order_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 08e178b3-724c-5489-b1f8-f8e25157ae44
+		summarizeBy: none
+		sourceColumn: last_order_date
+
+		variation Variation
+			isDefault
+			relationship: 54224cde-ef19-4ce0-8b38-95a5a9e6067c
+			defaultHierarchy: LocalDateTable_be3a60a1-19de-459e-9e8a-e65bce5bcf37.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column first_order_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a16fa9f8-2a36-5638-b603-eb110d4d0e76
+		summarizeBy: none
+		sourceColumn: first_order_date
+
+		variation Variation
+			isDefault
+			relationship: 58734b83-7dff-4696-b441-c30605d98892
+			defaultHierarchy: LocalDateTable_2bf392bb-295a-4b7e-bb59-a3e690e8f117.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cod_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: ee1a9436-e4e9-50f2-be6e-3e1359c0846c
+		summarizeBy: sum
+		sourceColumn: cod_orders
+
+	column avg_rto_risk_score
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bdd8091e-d2a3-5913-9cff-fa16df45e71b
+		summarizeBy: sum
+		sourceColumn: avg_rto_risk_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column effective_first_seen_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 2e1ec040-0733-5fcd-a5ad-bfb5596bc763
+		summarizeBy: none
+		sourceColumn: effective_first_seen_date
+
+		variation Variation
+			isDefault
+			relationship: 774e903f-a51f-4fec-a23a-73ba8ce00bf1
+			defaultHierarchy: LocalDateTable_d04d5c15-d63b-45f5-9ce4-6d0cf15720ad.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column customer_return_rate_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e925aca3-ab15-571f-9a2e-c1688dff4da6
+		summarizeBy: sum
+		sourceColumn: customer_return_rate_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_segment
+		dataType: string
+		lineageTag: 057d3d9d-a559-561f-93c0-01415fa3c008
+		summarizeBy: none
+		sourceColumn: customer_segment
+
+	column city_state_key
+		dataType: string
+		lineageTag: 71ddf380-f98d-5720-aedb-9ad8abc74558
+		summarizeBy: none
+		sourceColumn: city_state_key
+
+	partition dim_customers = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\Users\madha\OneDrive\Desktop\Project 5\data\processed\dim_customers.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"customer_id", type text}, {"customer_name", type text}, {"city", type text}, {"state", type text}, {"gender", type text}, {"age_group", type text}, {"signup_date", type text}, {"acquisition_channel", type text}, {"signup_date_dt", type date}, {"total_orders_incl_cancelled", Int64.Type}, {"cancelled_orders", Int64.Type}, {"pre_signup_orders", Int64.Type}, {"orders_dispatched", Int64.Type}, {"delivered_orders", Int64.Type}, {"returned_orders", Int64.Type}, {"ghost_rto_orders", Int64.Type}, {"total_net_spend", type number}, {"total_contribution_margin", type number}, {"last_order_date", type date}, {"first_order_date", type date}, {"cod_orders", Int64.Type}, {"avg_rto_risk_score", type number}, {"effective_first_seen_date", type date}, {"customer_return_rate_pct", type number}, {"customer_segment", type text}, {"city_state_key", type text}}, "en-US")
+				in
+					#"Changed Type"
+

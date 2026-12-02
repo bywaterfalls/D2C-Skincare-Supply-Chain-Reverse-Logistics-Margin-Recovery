@@ -1,0 +1,521 @@
+table fact_orders
+	lineageTag: 7b1f5be7-7bc7-5866-93f3-f82f0945f3c6
+
+	measure 'Total Orders' = COUNTROWS(fact_orders)
+		formatString: #,0
+		lineageTag: 7f946af0-866b-552f-ba4f-f4dbd69981b8
+
+	measure 'Dispatched Orders' = CALCULATE(COUNTROWS(fact_orders), fact_orders[is_dispatched] = TRUE())
+		formatString: #,0
+		lineageTag: 32a0afd3-0125-54c5-9c08-2e2a1c3b6514
+
+	measure 'Cancelled Orders' = CALCULATE(COUNTROWS(fact_orders), fact_orders[is_cancelled] = TRUE())
+		formatString: #,0
+		lineageTag: b54480b0-09a7-539e-a86c-d1bec451cc6e
+
+	measure 'Returned Orders' = CALCULATE(COUNTROWS(fact_orders), fact_orders[is_returned] = TRUE())
+		formatString: #,0
+		lineageTag: c45744c0-15e9-5cfd-aa3d-b82746d56264
+
+	measure 'Ghost In-Transit Orders' = CALCULATE(COUNTROWS(fact_orders), fact_orders[ghost_rto_flag] = TRUE())
+		formatString: #,0
+		lineageTag: 76b253af-fa1e-50df-9be2-f2e58fade37c
+
+	measure 'Delivered Orders' = CALCULATE(COUNTROWS(fact_orders), fact_orders[is_delivered_completed] = TRUE())
+		formatString: #,0
+		lineageTag: a1591254-fcac-5956-b57d-b3ab70fadb16
+
+	measure 'Net Merch Revenue' = SUM(fact_orders[recognized_gross_rev])
+		formatString: ₹#,0
+		lineageTag: caa5ab54-4661-516e-ab60-831a638f3319
+
+	measure 'Total Billed Revenue' = CALCULATE(SUM(fact_orders[final_amount]), fact_orders[is_dispatched] = TRUE())
+		formatString: ₹#,0
+		lineageTag: 5c6d0cca-bc70-5602-b487-8951e4fea711
+
+	measure 'Observed Gross Margin' = SUM(fact_orders[observed_gross_margin])
+		formatString: ₹#,0
+		lineageTag: 92d020c6-d7b1-5237-a42a-72c03923af15
+
+	measure 'Observed GM Pct' = DIVIDE([Observed Gross Margin], [Net Merch Revenue], 0)
+		formatString: 0.0%
+		lineageTag: b355984f-aa40-5505-9beb-9fe5a7f93b76
+
+	measure 'Net Contribution Margin' = SUM(fact_orders[net_contribution_margin])
+		formatString: ₹#,0
+		lineageTag: bb22e768-9124-53af-8a95-7212e468945b
+
+	measure 'Net Contribution Margin Pct' = DIVIDE([Net Contribution Margin], [Net Merch Revenue], 0)
+		formatString: 0.0%
+		lineageTag: c19c2a5d-bec7-58c6-888e-3d414bcfc35a
+
+	measure 'Margin Erosion PP' = [Observed GM Pct] - [Net Contribution Margin Pct]
+		formatString: 0.0%
+		lineageTag: bf0e4437-d716-5ecd-bb4d-ad046c3a6112
+
+	measure 'Absorbed Shipping Subsidy' = SUM(fact_orders[shipping_subsidy_absorbed])
+		formatString: ₹#,0
+		lineageTag: 68256f58-df3a-5756-ad5f-351324b6d6c0
+
+	measure 'Ghost In-Transit Loss' = SUM(fact_orders[modeled_ghost_rto_loss])
+		formatString: ₹#,0
+		lineageTag: 7d9c947e-d644-5334-ba00-d3f0b47cbe79
+
+	measure 'Confirmed Return Rate Dispatched' = DIVIDE([Returned Orders], [Dispatched Orders], 0)
+		formatString: 0.0%
+		lineageTag: 7a46daac-eea1-5e7e-af6e-68411e6ccb6a
+
+	measure 'Confirmed Return Rate Orders' = DIVIDE([Returned Orders], [Total Orders], 0)
+		formatString: 0.0%
+		lineageTag: 50f6d924-0b19-5eab-96d4-26edc7b7b777
+
+	measure 'RTO and Stuck Exposure Pct' = DIVIDE([Returned Orders] + [Ghost In-Transit Orders], [Dispatched Orders], 0)
+		formatString: 0.0%
+		lineageTag: cb11f681-3f7b-5e2a-8e69-a917d4fc67db
+
+	measure 'COD Return Rate' = CALCULATE(DIVIDE([Returned Orders], [Total Orders], 0), fact_orders[payment_method] = "COD")
+		formatString: 0.0%
+		lineageTag: 676235e6-73b5-59d7-8d0c-cbfd64525865
+
+	measure 'Total Fulfillment Failure Pct' = DIVIDE([Cancelled Orders] + [Returned Orders] + [Ghost In-Transit Orders], [Total Orders], 0)
+		formatString: 0.0%
+		lineageTag: 680ad8e4-30b4-5c58-8543-27b6eec68841
+
+	measure 'Avg Delivery Days' = AVERAGE(fact_orders[delivery_days])
+		formatString: 0.00
+		lineageTag: 36677d0a-b0fa-5b8e-8a65-b4f4e4f06556
+
+	measure 'SLA Breach >5d Orders' = CALCULATE(COUNTROWS(fact_orders), fact_orders[sla_breach_gt5] = TRUE())
+		formatString: #,0
+		lineageTag: bfe567e2-4aba-5bc6-a7a8-eeb5d224bd24
+
+	measure 'SLA Breach >5d Pct' = DIVIDE([SLA Breach >5d Orders], [Delivered Orders], 0)
+		formatString: 0.0%
+		lineageTag: 6f4c0faf-fe65-5071-af5b-6fa6a698ed93
+
+	measure 'Combined SLA Failure Pct' = DIVIDE([SLA Breach >5d Orders] + [Ghost In-Transit Orders], [Dispatched Orders], 0)
+		formatString: 0.0%
+		lineageTag: 13fbec18-fac7-583a-9530-7020fadd5d06
+
+	column order_id
+		dataType: string
+		lineageTag: c17c6a2c-81b3-5c34-a4f1-0c9fca6eaf72
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column customer_id
+		dataType: string
+		lineageTag: f4ed706f-0538-53cd-8afa-3c9ed50a8b3b
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column order_date
+		dataType: string
+		lineageTag: 1a1642c0-d441-55bd-9457-034084e78241
+		summarizeBy: none
+		sourceColumn: order_date
+
+	column order_status
+		dataType: string
+		lineageTag: adea6ec9-98e7-5d03-83d5-124e9236d713
+		summarizeBy: none
+		sourceColumn: order_status
+
+	column payment_method
+		dataType: string
+		lineageTag: c8d7674a-1d56-5abc-a23d-b0ea16e2cda1
+		summarizeBy: none
+		sourceColumn: payment_method
+
+	column sales_channel
+		dataType: string
+		lineageTag: 5c0a6bfb-1edb-5541-8c65-4044e143c2a1
+		summarizeBy: none
+		sourceColumn: sales_channel
+
+	column gross_amount
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 54d899ef-cac5-514f-80bd-ebe70613b33f
+		summarizeBy: sum
+		sourceColumn: gross_amount
+
+	column discount_amount
+		dataType: double
+		formatString: #,0.00
+		lineageTag: fdd328ce-6341-5e68-9230-b0cf2b5eacac
+		summarizeBy: sum
+		sourceColumn: discount_amount
+
+	column shipping_fee
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bdce0fd7-9e35-5c58-915c-5602d361d845
+		summarizeBy: sum
+		sourceColumn: shipping_fee
+
+	column final_amount
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1bd90947-7e37-56d6-bb04-ada287b18c46
+		summarizeBy: sum
+		sourceColumn: final_amount
+
+	column delivered_date
+		dataType: string
+		lineageTag: d7743d55-7fde-5072-9477-b3df8ecd8f5f
+		summarizeBy: none
+		sourceColumn: delivered_date
+
+	column order_date_dt
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: b65c110d-2693-5f25-87a4-ca868b76c5b9
+		summarizeBy: none
+		sourceColumn: order_date_dt
+
+		variation Variation
+			isDefault
+			relationship: 36003e2b-f2a9-4634-9a68-bae37676202a
+			defaultHierarchy: LocalDateTable_13c683f0-9137-4c13-97d6-7574579d814b.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column delivered_date_dt
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 30075aa4-57c9-5ab8-a21f-ee726862bee8
+		summarizeBy: none
+		sourceColumn: delivered_date_dt
+
+		variation Variation
+			isDefault
+			relationship: 0205b862-0da7-44ad-a41b-cecf8515dc32
+			defaultHierarchy: LocalDateTable_34afc813-b34c-4ca3-b94c-989d9cb8a12a.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column city
+		dataType: string
+		lineageTag: bde07510-ac80-5020-98f0-d4891d07de0d
+		summarizeBy: none
+		sourceColumn: city
+
+	column state
+		dataType: string
+		lineageTag: 848b49ac-03cf-53c3-af8c-061d2b17e60c
+		summarizeBy: none
+		sourceColumn: state
+
+	column gender
+		dataType: string
+		lineageTag: 78116645-f083-5e90-95ee-c13f50c077a3
+		summarizeBy: none
+		sourceColumn: gender
+
+	column age_group
+		dataType: string
+		lineageTag: 969fb4d1-dcb9-5cc6-b809-1a657f070cfb
+		summarizeBy: none
+		sourceColumn: age_group
+
+	column signup_date_dt
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: b08aa448-00cb-52cd-b65f-fbbeb7c9a6b5
+		summarizeBy: none
+		sourceColumn: signup_date_dt
+
+		variation Variation
+			isDefault
+			relationship: 2882ed2b-f9a9-440c-8b46-90d343904715
+			defaultHierarchy: LocalDateTable_44862e84-34c7-483d-96e7-e556506d4284.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column acquisition_channel
+		dataType: string
+		lineageTag: be77ac98-015c-510a-b2a8-38854c92080d
+		summarizeBy: none
+		sourceColumn: acquisition_channel
+
+	column order_lines
+		dataType: int64
+		formatString: 0
+		lineageTag: 71a8ffb6-1ee7-53bc-a2a3-397acc1e9f7c
+		summarizeBy: sum
+		sourceColumn: order_lines
+
+	column total_units
+		dataType: int64
+		formatString: 0
+		lineageTag: d1d6bfe8-8bd2-5fe2-bb7f-9d879740c364
+		summarizeBy: sum
+		sourceColumn: total_units
+
+	column mrp_total
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 118ae8c9-b065-5a6e-bee9-00463ba62faf
+		summarizeBy: sum
+		sourceColumn: mrp_total
+
+	column item_disc_total
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 76bdf8ec-8808-593c-8318-6fa4ab9a26cc
+		summarizeBy: sum
+		sourceColumn: item_disc_total
+
+	column order_cogs
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ac2780c4-34d0-5e4f-99e8-b2b880efba45
+		summarizeBy: sum
+		sourceColumn: order_cogs
+
+	column distinct_skus
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d1aea78-4413-5ae3-bdba-2f680482da3d
+		summarizeBy: sum
+		sourceColumn: distinct_skus
+
+	column delivery_days
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1a7aae07-4cde-5582-a414-f647ef8d0140
+		summarizeBy: sum
+		sourceColumn: delivery_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column pre_signup_anomaly_flag
+		dataType: boolean
+		lineageTag: 4d137e39-4d50-5d2b-bc98-c1a4b98d00c8
+		summarizeBy: none
+		sourceColumn: pre_signup_anomaly_flag
+
+	column effective_disc_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 46f13398-018e-5657-aafd-5729f8cf5a42
+		summarizeBy: sum
+		sourceColumn: effective_disc_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_dispatched
+		dataType: boolean
+		lineageTag: f8084a7d-63b2-5b03-a987-5ca51eafa143
+		summarizeBy: none
+		sourceColumn: is_dispatched
+
+	column is_delivered_completed
+		dataType: boolean
+		lineageTag: 7d3dbc8f-1e29-509d-a8c1-4fad981e59e1
+		summarizeBy: none
+		sourceColumn: is_delivered_completed
+
+	column is_returned
+		dataType: boolean
+		lineageTag: e0c5b907-2684-5c16-a8d6-1533ff9b43f7
+		summarizeBy: none
+		sourceColumn: is_returned
+
+	column is_cancelled
+		dataType: boolean
+		lineageTag: ef56f304-ad06-5884-a87b-09d0ae0afce5
+		summarizeBy: none
+		sourceColumn: is_cancelled
+
+	column ghost_rto_flag
+		dataType: boolean
+		lineageTag: ce581b4e-0a24-5fdf-98f6-c1aaec7362f1
+		summarizeBy: none
+		sourceColumn: ghost_rto_flag
+
+	column sla_breach_gt5
+		dataType: boolean
+		lineageTag: 36d010d0-afa1-5dc1-a43e-2675475cff1d
+		summarizeBy: none
+		sourceColumn: sla_breach_gt5
+
+	column sla_breach_gt4
+		dataType: boolean
+		lineageTag: 982c4848-4f3d-573a-9605-aaee25a2de72
+		summarizeBy: none
+		sourceColumn: sla_breach_gt4
+
+	column sla_bucket
+		dataType: string
+		lineageTag: 3b3b6fa2-6062-5cea-8374-d9a5723440ed
+		summarizeBy: none
+		sourceColumn: sla_bucket
+
+	column return_id
+		dataType: string
+		lineageTag: a8e0e9e6-da36-5ecc-ac77-865b8b6461b5
+		summarizeBy: none
+		sourceColumn: return_id
+
+	column return_reason
+		dataType: string
+		lineageTag: f11e0e43-a18a-54b5-a813-fb2e6c71b864
+		summarizeBy: none
+		sourceColumn: return_reason
+
+	column refund_status
+		dataType: string
+		lineageTag: f43df50d-0b4e-5aad-abe9-b18e179f1de6
+		summarizeBy: none
+		sourceColumn: refund_status
+
+	column returned_item_total
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b6bac2a1-eff0-5577-9263-13980a89e803
+		summarizeBy: sum
+		sourceColumn: returned_item_total
+
+	column total_rto_loss_inr
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 73eaca95-2d43-52d9-b406-d3a206a34f97
+		summarizeBy: sum
+		sourceColumn: total_rto_loss_inr
+
+	column reverse_pickup_cost
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f50afd48-8eeb-502d-af02-377d9e3f880f
+		summarizeBy: sum
+		sourceColumn: reverse_pickup_cost
+
+	column refund_rev_loss
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 796b2b5c-6e02-562b-908e-1a0bfcf5aef5
+		summarizeBy: sum
+		sourceColumn: refund_rev_loss
+
+	column replacement_reship_cost
+		dataType: double
+		formatString: #,0.00
+		lineageTag: cd96607b-c8af-5ef6-9c5d-187b618cf380
+		summarizeBy: sum
+		sourceColumn: replacement_reship_cost
+
+	column returned_cogs_writeoff
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c414f0fa-f122-5c3a-80f8-7a32eef7fdcc
+		summarizeBy: sum
+		sourceColumn: returned_cogs_writeoff
+
+	column modeled_forward_ship_cost
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 19f40583-3f09-5097-9715-72ccc7e1605a
+		summarizeBy: sum
+		sourceColumn: modeled_forward_ship_cost
+
+	column shipping_subsidy_absorbed
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5491e7f3-9ed2-5ab6-827d-73cb39c0b85c
+		summarizeBy: sum
+		sourceColumn: shipping_subsidy_absorbed
+
+	column modeled_pickpack_cost
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 34c13f15-b89b-5494-972e-6d74778efd23
+		summarizeBy: sum
+		sourceColumn: modeled_pickpack_cost
+
+	column modeled_payment_fee
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7781c88c-86fa-5334-a140-85dc7ea00dc4
+		summarizeBy: sum
+		sourceColumn: modeled_payment_fee
+
+	column modeled_ghost_rto_loss
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 21a2f2e4-6ee8-5628-9362-7e50ee536b57
+		summarizeBy: sum
+		sourceColumn: modeled_ghost_rto_loss
+
+	column recognized_gross_rev
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3d34d815-81f6-5606-b6c4-6b7e60f30324
+		summarizeBy: sum
+		sourceColumn: recognized_gross_rev
+
+	column recognized_cogs
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f55fbb99-f6de-5342-9956-05f6552cf730
+		summarizeBy: sum
+		sourceColumn: recognized_cogs
+
+	column observed_gross_margin
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0b72211d-8913-56dc-b789-b5bdf746c2da
+		summarizeBy: sum
+		sourceColumn: observed_gross_margin
+
+	column net_contribution_margin
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3d203fa2-5e9c-5828-90cd-0a0090a3214f
+		summarizeBy: sum
+		sourceColumn: net_contribution_margin
+
+	column rto_risk_score
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6eb85264-9e78-5068-8049-afd133748f01
+		summarizeBy: sum
+		sourceColumn: rto_risk_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column rto_risk_band
+		dataType: string
+		lineageTag: a87be387-1b95-5b76-872d-259a11a6b770
+		summarizeBy: none
+		sourceColumn: rto_risk_band
+
+	column recommended_intervention
+		dataType: string
+		lineageTag: aac9ed07-abec-5c61-85a4-3b78735677ad
+		summarizeBy: none
+		sourceColumn: recommended_intervention
+
+	column city_state_key
+		dataType: string
+		lineageTag: 327af774-8bad-54e8-9b05-b9230a53eb4f
+		summarizeBy: none
+		sourceColumn: city_state_key
+
+	column order_date_iso
+		dataType: string
+		lineageTag: 58820a1b-6ca4-573a-ae3c-a0b93adf97c0
+		summarizeBy: none
+		sourceColumn: order_date_iso
+
+	partition fact_orders = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\Users\madha\OneDrive\Desktop\Project 5\data\processed\fact_orders.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"order_id", type text}, {"customer_id", type text}, {"order_date", type text}, {"order_status", type text}, {"payment_method", type text}, {"sales_channel", type text}, {"gross_amount", type number}, {"discount_amount", type number}, {"shipping_fee", type number}, {"final_amount", type number}, {"delivered_date", type text}, {"order_date_dt", type date}, {"delivered_date_dt", type date}, {"city", type text}, {"state", type text}, {"gender", type text}, {"age_group", type text}, {"signup_date_dt", type date}, {"acquisition_channel", type text}, {"order_lines", Int64.Type}, {"total_units", Int64.Type}, {"mrp_total", type number}, {"item_disc_total", type number}, {"order_cogs", type number}, {"distinct_skus", Int64.Type}, {"delivery_days", type number}, {"pre_signup_anomaly_flag", type logical}, {"effective_disc_pct", type number}, {"is_dispatched", type logical}, {"is_delivered_completed", type logical}, {"is_returned", type logical}, {"is_cancelled", type logical}, {"ghost_rto_flag", type logical}, {"sla_breach_gt5", type logical}, {"sla_breach_gt4", type logical}, {"sla_bucket", type text}, {"return_id", type text}, {"return_reason", type text}, {"refund_status", type text}, {"returned_item_total", type number}, {"total_rto_loss_inr", type number}, {"reverse_pickup_cost", type number}, {"refund_rev_loss", type number}, {"replacement_reship_cost", type number}, {"returned_cogs_writeoff", type number}, {"modeled_forward_ship_cost", type number}, {"shipping_subsidy_absorbed", type number}, {"modeled_pickpack_cost", type number}, {"modeled_payment_fee", type number}, {"modeled_ghost_rto_loss", type number}, {"recognized_gross_rev", type number}, {"recognized_cogs", type number}, {"observed_gross_margin", type number}, {"net_contribution_margin", type number}, {"rto_risk_score", type number}, {"rto_risk_band", type text}, {"recommended_intervention", type text}, {"city_state_key", type text}, {"order_date_iso", type text}}, "en-US")
+				in
+					#"Changed Type"
+

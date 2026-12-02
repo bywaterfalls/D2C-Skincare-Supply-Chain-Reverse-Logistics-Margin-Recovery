@@ -1,0 +1,81 @@
+table dim_date
+	lineageTag: 90ac72a5-66b6-55dc-a982-1daeeecb3763
+
+	column date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: bdddc569-6eb2-5cd6-bfd0-354f452962c3
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: ea4510ba-c92e-4eda-92c4-3fc5e17d7008
+			defaultHierarchy: LocalDateTable_5fb47b51-c52b-4c73-91f3-a1c79e1a47df.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_key
+		dataType: string
+		lineageTag: e4f070c4-7943-5aaf-bbab-20d3c992f18b
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 17a21c6b-3e7f-5716-9565-110f4b85cc56
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: string
+		lineageTag: 5d4563f2-71b3-57a0-92dd-547c7196937e
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column year_quarter
+		dataType: string
+		lineageTag: 1519aa51-5c4e-54c9-9c5e-fd4725ab7071
+		summarizeBy: none
+		sourceColumn: year_quarter
+
+	column month_num
+		dataType: int64
+		formatString: 0
+		lineageTag: b66b8873-9eeb-5d34-98a8-05fcbe6ab3f5
+		summarizeBy: sum
+		sourceColumn: month_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: 7f38b22d-58bc-5f5e-ba15-1338137ffe1d
+		summarizeBy: none
+		sourceColumn: month_name
+
+	column year_month
+		dataType: string
+		lineageTag: faf984d2-0559-55ea-b6f8-0f11a70936f1
+		summarizeBy: none
+		sourceColumn: year_month
+
+	column day_of_week
+		dataType: string
+		lineageTag: 164f3cf3-6238-5e72-a75a-c35809b83b79
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\Users\madha\OneDrive\Desktop\Project 5\data\processed\dim_date.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"date", type date}, {"date_key", type text}, {"year", Int64.Type}, {"quarter", type text}, {"year_quarter", type text}, {"month_num", Int64.Type}, {"month_name", type text}, {"year_month", type text}, {"day_of_week", type text}}, "en-US")
+				in
+					#"Changed Type"
+

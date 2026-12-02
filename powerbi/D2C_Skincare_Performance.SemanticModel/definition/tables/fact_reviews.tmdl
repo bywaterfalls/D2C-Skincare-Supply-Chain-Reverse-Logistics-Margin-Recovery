@@ -1,0 +1,135 @@
+table fact_reviews
+	lineageTag: 8d665678-cd47-584d-9228-fa2cf69cf051
+
+	measure 'Avg Customer Rating' = AVERAGE(fact_reviews[rating])
+		formatString: 0.00
+		lineageTag: eecc8f95-2398-57b7-adb5-27842a1906aa
+
+	measure 'Total Reviews' = COUNTROWS(fact_reviews)
+		formatString: #,0
+		lineageTag: 8a139009-076a-5eaf-8d8e-f93d18a679f6
+
+	column review_id
+		dataType: string
+		lineageTag: 5e569ff3-ec63-51ce-a40e-0c5598ef9737
+		summarizeBy: none
+		sourceColumn: review_id
+
+	column customer_id
+		dataType: string
+		lineageTag: 661f7eb0-1ccd-53f6-8f35-92ad54926fed
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column product_id
+		dataType: string
+		lineageTag: a598c8dd-3e2e-5058-83f7-637c23561511
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column order_id
+		dataType: string
+		lineageTag: 5eb975fc-2a5f-5704-93ad-c2b1c32045f7
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column rating
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d85a546-cf6f-55e8-9944-bf955b585d16
+		summarizeBy: sum
+		sourceColumn: rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_date
+		dataType: string
+		lineageTag: d3198ccf-7467-5283-b6bd-4bca112fa1fb
+		summarizeBy: none
+		sourceColumn: review_date
+
+	column review_date_dt
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 9f63f6ba-bd9c-5676-8a7f-a714054d28a1
+		summarizeBy: none
+		sourceColumn: review_date_dt
+
+		variation Variation
+			isDefault
+			relationship: a25e4260-d48b-4352-b39f-726d3b3ba047
+			defaultHierarchy: LocalDateTable_b5f52ece-2cd1-464d-a25c-f1d5a2fa4c9f.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column customer_id_ord
+		dataType: string
+		lineageTag: 04b53a53-1eb7-5099-87c0-f75bc1ce0b5a
+		summarizeBy: none
+		sourceColumn: customer_id_ord
+
+	column order_date_dt
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 452f0b2c-cc29-51c3-a729-05cf153b0a5c
+		summarizeBy: none
+		sourceColumn: order_date_dt
+
+		variation Variation
+			isDefault
+			relationship: 682279dc-b941-4336-9f87-a3d7be648542
+			defaultHierarchy: LocalDateTable_29adc123-1396-44c2-8daa-640b4c966cc1.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column delivered_date_dt
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 865d5826-8913-56f7-a5fe-97f2b6a9cfa7
+		summarizeBy: none
+		sourceColumn: delivered_date_dt
+
+		variation Variation
+			isDefault
+			relationship: 1537f5a8-42a0-42e5-b38e-5228b1659631
+			defaultHierarchy: LocalDateTable_81a08bbb-3409-462b-a794-3baaa60f9057.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column order_status
+		dataType: string
+		lineageTag: 987c65b3-d8c0-59b2-8e13-6175c756e06d
+		summarizeBy: none
+		sourceColumn: order_status
+
+	column pre_delivery_review_flag
+		dataType: boolean
+		lineageTag: bba141a5-3cac-56c2-9bbe-333cac34dc8a
+		summarizeBy: none
+		sourceColumn: pre_delivery_review_flag
+
+	column delivery_days
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 539ae049-d451-5fd7-84a0-7bedb240232a
+		summarizeBy: sum
+		sourceColumn: delivery_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column sla_breach_gt5
+		dataType: boolean
+		lineageTag: 77dad3d9-bd73-5914-9afa-657b56c94598
+		summarizeBy: none
+		sourceColumn: sla_breach_gt5
+
+	partition fact_reviews = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\Users\madha\OneDrive\Desktop\Project 5\data\processed\fact_reviews.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"review_id", type text}, {"customer_id", type text}, {"product_id", type text}, {"order_id", type text}, {"rating", Int64.Type}, {"review_date", type text}, {"review_date_dt", type date}, {"customer_id_ord", type text}, {"order_date_dt", type date}, {"delivered_date_dt", type date}, {"order_status", type text}, {"pre_delivery_review_flag", type logical}, {"delivery_days", type number}, {"sla_breach_gt5", type logical}}, "en-US")
+				in
+					#"Changed Type"
+

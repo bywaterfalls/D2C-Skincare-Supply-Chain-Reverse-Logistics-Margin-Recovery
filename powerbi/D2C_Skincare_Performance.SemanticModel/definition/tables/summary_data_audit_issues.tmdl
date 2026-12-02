@@ -1,0 +1,56 @@
+table summary_data_audit_issues
+	lineageTag: 42499a62-1cdf-504f-a2d5-af9919b57775
+
+	measure 'Total Anomalous Records' = SUM(summary_data_audit_issues[Affected_Count])
+		formatString: #,0
+		lineageTag: a2febe0c-108b-5720-8b07-be5f689acc6b
+
+	column Audit_Check
+		dataType: string
+		lineageTag: 11b4873b-6645-53cd-b0cb-bed427927aea
+		summarizeBy: none
+		sourceColumn: Audit_Check
+
+	column Affected_Count
+		dataType: int64
+		formatString: 0
+		lineageTag: 9829cf83-8b33-5162-8810-a583f37cfea8
+		summarizeBy: sum
+		sourceColumn: Affected_Count
+
+	column Denominator
+		dataType: int64
+		formatString: 0
+		lineageTag: 924c4647-05a0-55a6-902b-616fa766f150
+		summarizeBy: sum
+		sourceColumn: Denominator
+
+	column Severity
+		dataType: string
+		lineageTag: e9f1d05c-e33d-5ac0-81d8-97ec57bc6d4f
+		summarizeBy: none
+		sourceColumn: Severity
+
+	column Finding_and_Remediation
+		dataType: string
+		lineageTag: 5f2d34eb-c9f3-5c21-965a-3e5f6756c1aa
+		summarizeBy: none
+		sourceColumn: Finding_and_Remediation
+
+	column Affected_Pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 05fd0845-644b-53cc-945e-9265876f86d5
+		summarizeBy: average
+		sourceColumn: Affected_Pct
+
+	partition summary_data_audit_issues = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\Users\madha\OneDrive\Desktop\Project 5\data\processed\summary_data_audit_issues.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"Audit_Check", type text}, {"Affected_Count", Int64.Type}, {"Denominator", Int64.Type}, {"Severity", type text}, {"Finding_and_Remediation", type text}, {"Affected_Pct", type number}}, "en-US")
+				in
+					#"Changed Type"
+
